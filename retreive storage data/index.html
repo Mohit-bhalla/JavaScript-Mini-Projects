@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage Data</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 25px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            color: white;
+            background: #007dff;
+            font-size: 15px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Local Storage Data</h1>
+        <input type="text" id="textInput" placeholder="Enter the data">
+        <button onclick="savetext()">Save</button>
+        <button onclick="retrievetext()">Retrieve</button>
+        <div id="output"></div>
+    </div>
+    <script>
+        function savetext() {
+            const textInput = document.getElementById('textInput').value;
+            localStorage.setItem("savedInput", textInput)   // Save the input to local storage
+            document.getElementById('textInput').value = ""  // Clear the input field after saving
+        }
+        function retrievetext() {
+            const savedText = localStorage.getItem("savedInput")  // Retrieve the saved input from local storage
+            if (savedText) {
+                document.getElementById("output").textContent = savedText
+            } else {
+                document.getElementById("output").textContent = "no saved content here"
+            }
+        }
+    </script>
+</body>
+
+</html>

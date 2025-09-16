@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do list</title>
+</head>
+
+<body>
+    <h1>To Do list</h1>
+    <input type="text" id="taskInput" placeholder="enter new task">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+    <script>
+        let a = [];
+
+        function addTask() {
+            const taskInput = document.getElementById("taskInput");
+            const taskText = taskInput.value.trim(); //value u typed
+
+            if (taskText !== "") {
+                a.push(taskText); //push the value to the array
+                displaytask();
+                taskInput.value = ""; //clear the input field
+            }
+        }
+        function displaytask() {
+
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+            a.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.textContent = task;
+                const deleteButton = document.createElement("button")
+                deleteButton.textContent = "delete";
+                deleteButton.onclick = function () {
+                    a.splice(index, 1);
+                    displaytask();
+                }
+                const updateButton = document.createElement("button")
+                updateButton.textContent = "update";
+                updateButton.onclick = function () {
+                    const updateTask = prompt('enter updated task', task);
+                    if (updateTask !== null && updateTask.trim() !== "") {
+                        a[index] = updateTask.trim();
+                        displaytask();
+                    }
+                }
+                li.appendChild(deleteButton);
+                li.appendChild(updateButton);
+                taskList.appendChild(li)
+
+            })
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+</head>
+<style>
+    .container {
+        width: 80%;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .slides {
+        display: flex;
+        transition: transform 0.3 ease-in-out;
+    }
+
+    .slide {
+        width: 100%;
+        flex: 0 0 auto;
+
+    }
+
+    img {
+        width: 100%;
+        display: block;
+    }
+
+    #prev,
+    #next {
+        cursor: pointer;
+        padding: 10px;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+
+        z-index: 1;
+        border: none;
+        color: #fff;
+        background-color: #968c8c9d;
+    }
+
+    #prev {
+        left: 0;
+    }
+
+    #next {
+        right: 0;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div class="slides">
+
+            <div class="slide"><img src="OIP.jpg" alt=""></div>
+            <div class="slide"><img src="Bo.webp" alt="">
+            </div>
+            <div class="slide"><img src="SHIN.webp" alt=""></div>
+
+            <div class="slide"><img src="masao.jpg" alt=""></div>
+
+            <div class="slide"><img src="kazama_7.webp" alt=""></div>
+        </div>
+    </div>
+    </div>
+    <button id="prev" onclick="prev()">&#10094</button>
+    <button id="next" onclick="next()">&#10095</button>
+</body>
+<script>
+    let slideIndex = 0;
+    const slides = document.querySelectorAll(".slide")
+    const totalSlide = slides.length;
+
+    function showslide() {
+        if (slideIndex < 0) { 
+            slideIndex = totalSlide - 1
+        } else if (slideIndex >= totalSlide) { slideIndex = 0 } //total se jada hone par 0 pe aa jaega
+
+        slides.forEach((slide, index) => {
+            if (index === slideIndex) {
+                slide.style.display = "block";
+            } else { slide.style.display = "none" }
+        });
+
+    }
+    function prev() {
+        slideIndex--;
+        showslide();
+    }
+    function next() {
+        slideIndex++;
+        showslide();
+    }
+    showslide()
+</script>
+
+</html>

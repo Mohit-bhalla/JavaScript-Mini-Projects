@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocket</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            background-image: url("spaceimg.jpg");
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center center;
+        background-size: cover;
+        }
+        #my-div{
+            height: 100px;
+            width: 100px;
+            transition: 0.2 ease;
+            position: absolute;
+        }
+        #my-div img{ width: 100px;
+        }
+    </style>
+</head>
+<body>
+ 
+    <div id="my-div">
+        <img src="Rocket-PNG-Free-Download.png" alt="">
+    </div>
+
+    <script>
+let  mydiv =document.getElementById('my-div')
+
+document.addEventListener("mousemove",(e)=>{
+    move(e);
+})
+const move=(e)=>{
+    var x=e.pageX;// get the x position of the mouse
+    var y=e.pageY;// get the y position of the mouse
+
+    mydiv.style.left=x-100 +'px';// set the left position of the div to the x position of the mouse
+    mydiv.style.top=y-100 +'px';//  set the top position of the div to the y position of the mouse
+}
+
+    </script>
+</body>
+</html>

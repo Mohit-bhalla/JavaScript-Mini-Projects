@@ -1,0 +1,54 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: white;
+}
+body{
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    background-color: rgb(26,26,26);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.three-dot{
+    font-size: 50px;
+    position: absolute;
+    top: 3%;
+    left: 45%;
+    cursor: pointer;
+}
+.container{
+    height: 100vh;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    overflow-x: hidden;
+    background-color: orange;
+}
+.cut{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 40px;
+    cursor: pointer;
+}
+.nav ul{
+    text-align: center;
+    height: 100vh;
+    width: 50vw;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.nav ul li a{
+    text-decoration: none;
+    font-size: 40px;
+}
